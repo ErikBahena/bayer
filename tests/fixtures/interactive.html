@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Test Page</title>
+  <style>
+    body { margin: 0; padding: 20px; font-family: sans-serif; }
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); z-index: 100; display: none;
+    }
+    .modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: white; padding: 20px; border-radius: 8px; z-index: 101;
+      display: none; min-width: 300px;
+    }
+    .modal.active, .modal-overlay.active { display: block; }
+    .close-btn { position: absolute; top: 5px; right: 10px; cursor: pointer; font-size: 20px; }
+    .popup-banner {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #333; color: white; padding: 15px; z-index: 50;
+      display: none; text-align: center;
+    }
+    .popup-banner.active { display: block; }
+    .scrollable { height: 200px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; }
+    .scrollable-content { height: 800px; }
+    .draggable { width: 100px; height: 100px; background: #4CAF50; cursor: move; }
+    .counter { font-size: 24px; font-weight: bold; }
+    #search-results { margin-top: 10px; }
+    .result-item { padding: 5px; border-bottom: 1px solid #eee; }
+    .contenteditable { border: 1px solid #ccc; padding: 10px; min-height: 50px; }
+  </style>
+</head>
+<body>
+  <!-- Search section -->
+  <section id="search-section">
+    <input type="search" id="search-input" placeholder="Search..." aria-label="Search">
+    <button id="search-btn" aria-label="Search">Search</button>
+    <div id="search-results"></div>
+  </section>
+
+  <!-- Counter with click tracking -->
+  <section id="counter-section">
+    <button id="increment" onclick="increment()">+</button>
+    <span class="counter" id="count">0</span>
+    <button id="decrement" onclick="decrement()">-</button>
+  </section>
+
+  <!-- Modal trigger -->
+  <section id="modal-section">
+    <button id="open-modal" onclick="openModal()">Open Modal</button>
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal" id="modal" role="dialog" aria-label="Test Modal">
+      <span class="close-btn" onclick="closeModal()" aria-label="Close">&times;</span>
+      <h2>Modal Title</h2>
+      <p>Modal content here.</p>
+      <form id="modal-form">
+        <input type="text" id="modal-input" placeholder="Enter something">
+        <button type="button" onclick="submitModal()">Confirm</button>
+        <button type="button" onclick="closeModal()">Cancel</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cookie/popup banner -->
+  <div class="popup-banner" id="cookie-banner">
+    We use cookies for analytics.
+    <button id="accept-cookies" onclick="dismissBanner()">Accept</button>
+    <button id="reject-cookies" onclick="dismissBanner()">Reject</button>
+  </div>
+
+  <!-- Scrollable container -->
+  <section id="scroll-section">
+    <div class="scrollable" id="scrollable-div">
+      <div class="scrollable-content">
+        <p>Scroll content top</p>
+        <p style="margin-top: 700px">Scroll content bottom</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Draggable element -->
+  <section id="drag-section">
+    <div class="draggable" id="drag-el" draggable="true">Drag me</div>
+  </section>
+
+  <!-- Contenteditable -->
+  <section id="editable-section">
+    <div class="contenteditable" contenteditable="true" id="editable">Edit this text</div>
+  </section>
+
+  <!-- Dynamic list -->
+  <section id="dynamic-list">
+    <button id="add-item" onclick="addItem()">Add Item</button>
+    <ul id="item-list">
+      <li>Initial Item</li>
+    </ul>
+  </section>
+
+  <!-- Toggle element -->
+  <details id="details-el">
+    <summary>Click to expand</summary>
+    <p>Hidden content revealed!</p>
+  </details>
+
+  <!-- Form with validation -->
+  <form id="validated-form">
+    <input type="text" id="validated-input" pattern="[A-Za-z]+" minlength="2" maxlength="50"
+           placeholder="Letters only" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    let count = 0;
+
+    function increment() {
+      count++;
+      document.getElementById('count').textContent = count;
+    }
+
+    function decrement() {
+      count--;
+      document.getElementById('count').textContent = count;
+    }
+
+    function openModal() {
+      document.getElementById('modal').classList.add('active');
+      document.getElementById('modal-overlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      document.getElementById('modal-overlay').classList.remove('active');
+    }
+
+    function submitModal() {
+      const value = document.getElementById('modal-input').value;
+      alert('Submitted: ' + value);
+      closeModal();
+    }
+
+    function dismissBanner() {
+      document.getElementById('cookie-banner').classList.remove('active');
+    }
+
+    function addItem() {
+      const list = document.getElementById('item-list');
+      const li = document.createElement('li');
+      li.textContent = 'Item ' + (list.children.length + 1);
+      list.appendChild(li);
+    }
+
+    // Show cookie banner after load
+    window.addEventListener('load', () => {
+      document.getElementById('cookie-banner').classList.add('active');
+    });
+
+    // Search functionality
+    document.getElementById('search-btn').addEventListener('click', () => {
+      const query = document.getElementById('search-input').value;
+      const results = document.getElementById('search-results');
+      results.innerHTML = '';
+      if (query) {
+        for (let i = 1; i <= 3; i++) {
+          const div = document.createElement('div');
+          div.className = 'result-item';
+          div.textContent = `Result ${i} for "${query}"`;
+          results.appendChild(div);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

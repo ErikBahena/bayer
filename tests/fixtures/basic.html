@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Test Page</title>
+  <style>
+    body { margin: 0; padding: 20px; font-family: sans-serif; }
+    .hidden { display: none; }
+    .offscreen { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/home" id="home-link">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Test Page</h1>
+    <p>Some paragraph text for testing.</p>
+
+    <section id="buttons">
+      <button id="btn-primary">Click Me</button>
+      <button id="btn-disabled" disabled>Disabled</button>
+      <button aria-expanded="false" id="btn-toggle">Toggle Menu</button>
+    </section>
+
+    <section id="inputs">
+      <form id="test-form" action="/submit">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="user@example.com">
+
+        <label for="search">Search</label>
+        <input type="search" id="search" name="search" placeholder="Search...">
+
+        <label for="color-select">Color</label>
+        <select id="color-select" name="color">
+          <option value="red">Red</option>
+          <option value="green" selected>Green</option>
+          <option value="blue">Blue</option>
+        </select>
+
+        <label for="agree">
+          <input type="checkbox" id="agree" name="agree"> I agree
+        </label>
+
+        <label>
+          <input type="radio" name="plan" value="free"> Free
+        </label>
+        <label>
+          <input type="radio" name="plan" value="pro" checked> Pro
+        </label>
+
+        <textarea id="comments" placeholder="Comments"></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <section id="headings">
+      <h2>Section Two</h2>
+      <h3>Subsection</h3>
+    </section>
+
+    <section id="lists">
+      <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+      </ul>
+    </section>
+
+    <section id="links">
+      <a href="https://example.com" id="ext-link">External Link</a>
+      <a href="#" id="hash-link">Hash Link</a>
+      <a href="javascript:void(0)" id="js-link">JS Link</a>
+    </section>
+
+    <section id="aria">
+      <div role="dialog" aria-label="Test Dialog" id="test-dialog">
+        <p>Dialog content</p>
+        <button>Close</button>
+      </div>
+      <div role="alert" id="test-alert">Something happened!</div>
+      <div role="button" tabindex="0" aria-pressed="true" id="aria-btn">Toggle</div>
+      <div aria-describedby="desc-text" id="described-el">Described element</div>
+      <span id="desc-text">This is the description</span>
+    </section>
+
+    <section id="custom-elements">
+      <my-component>Custom element content</my-component>
+    </section>
+
+    <img src="test.png" alt="Test image" id="test-img">
+    <img src="noalt.png" id="noalt-img">
+
+    <table>
+      <thead><tr><th>Name</th><th>Value</th></tr></thead>
+      <tbody><tr><td>Row 1</td><td>Data 1</td></tr></tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Footer content</p>
+  </footer>
+</body>
+</html>
