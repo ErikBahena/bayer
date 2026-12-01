@@ -44,37 +44,41 @@ function emitEvent(event: {
   }
 }
 
-// Start WebSocket server for event streaming
-const wsServer = Bun.serve({
-  port: WS_PORT,
-  fetch(req, server) {
-    if (server.upgrade(req)) {
-      return;
-    }
-    return new Response("WebSocket server for browser events. Connect with: websocat ws://localhost:" + WS_PORT, { status: 200 });
-  },
-  websocket: {
-    open(ws) {
-      wsClients.add(ws);
-      ws.send(JSON.stringify({
-        type: "connected",
-        timestamp: Date.now(),
-        data: { message: "Connected to browser event stream", launched }
-      }));
-    },
-    message(ws, message) {
-      // Clients can send ping
-      if (message === "ping") {
-        ws.send(JSON.stringify({ type: "pong", timestamp: Date.now(), data: {} }));
+// Start WebSocket server for event streaming (optional — don't crash if port is busy)
+let wsServer: ReturnType<typeof Bun.serve> | null = null;
+try {
+  wsServer = Bun.serve({
+    port: WS_PORT,
+    fetch(req, server) {
+      if (server.upgrade(req)) {
+        return;
       }
+      return new Response("WebSocket server for browser events. Connect with: websocat ws://localhost:" + WS_PORT, { status: 200 });
     },
-    close(ws) {
-      wsClients.delete(ws);
+    websocket: {
+      open(ws) {
+        wsClients.add(ws);
+        ws.send(JSON.stringify({
+          type: "connected",
+          timestamp: Date.now(),
+          data: { message: "Connected to browser event stream", launched }
+        }));
+      },
+      message(ws, message) {
+        // Clients can send ping
+        if (message === "ping") {
+          ws.send(JSON.stringify({ type: "pong", timestamp: Date.now(), data: {} }));
+        }
+      },
+      close(ws) {
+        wsClients.delete(ws);
+      },
     },
-  },
-});
-
-console.error(`Browser event stream available at ws://localhost:${WS_PORT}`);
+  });
+  console.error(`Browser event stream available at ws://localhost:${WS_PORT}`);
+} catch (e) {
+  console.error(`WebSocket event stream unavailable (port ${WS_PORT} in use) — MCP tools still work`);
+}
 
 // Format element for output
 function formatElement(el: BrowserElement) {
